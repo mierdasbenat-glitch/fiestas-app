@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Noche a Noche">
+  <meta name="description" content="Tu diario privado de fiestas y salidas, disponible también sin conexión.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Noche a Noche</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Noche a Noche, inicio"><span class="brand-mark">✦</span><span>Noche a Noche</span></a>
+      <span class="offline-pill" id="network-status"><i></i> <span>Offline listo</span></span>
+    </header>
+    <main id="main-content" class="main-content">
+      <section id="screen-home" class="screen" aria-labelledby="home-title">
+        <div id="home-view"></div>
+      </section>
+      <section id="screen-history" class="screen" aria-labelledby="history-title" hidden>
+        <div id="history-view"></div>
+      </section>
+      <section id="screen-stats" class="screen" aria-labelledby="stats-title" hidden>
+        <div id="stats-view"></div>
+      </section>
+      <section id="screen-settings" class="screen" aria-labelledby="settings-title" hidden>
+        <div id="settings-view"></div>
+      </section>
+    </main>
+    <nav class="tabbar" aria-label="Navegación principal">
+      <button class="tab active" data-tab="home" aria-label="En curso / Inicio"><span class="tab-icon">◉</span><span>Inicio</span></button>
+      <button class="tab" data-tab="history" aria-label="Historial"><span class="tab-icon">▤</span><span>Historial</span></button>
+      <button class="tab" data-tab="stats" aria-label="Estadísticas"><span class="tab-icon">▥</span><span>Datos</span></button>
+      <button class="tab" data-tab="settings" aria-label="Ajustes"><span class="tab-icon">⚙</span><span>Ajustes</span></button>
+    </nav>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <script src="db.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
